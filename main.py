@@ -1,8 +1,4 @@
-import PySimpleGUI as sg
-
-from windows.main import main_window
-
-sg.theme('dark grey 2')
+from svt.app import main
 
 if __name__ == '__main__':
-    main_window()
+    main()

@@ -47,7 +47,7 @@ python -m pytest
 
 ![](https://github.com/danredtmf/simple-video-transcoding/blob/main/readme-images/vsi-req.jpg)
 
-Верхняя часть галочек ставится автоматически вместе с `Desktop Development with C++`. Затем поправьте `--company-name` в `nuitka_final.ps1` и запустите:
+Верхняя часть галочек ставится автоматически вместе с `Desktop Development with C++`. Сборка идёт через компилятор MSVC из этого набора, отдельный Clang не нужен. При необходимости поправьте `--company-name` и `--product-version` в `nuitka_final.ps1` и запустите:
 
 ```powershell
 ./nuitka_final.ps1

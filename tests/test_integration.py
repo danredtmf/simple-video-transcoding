@@ -42,6 +42,20 @@ def test_transcode_produces_file_and_progress(sample, tmp_path):
     assert ffmpeg.probe_duration(shutil.which('ffprobe'), str(target)) == pytest.approx(1.0, abs=0.2)
 
 
+def test_cyrillic_paths(sample, tmp_path):
+    folder = tmp_path / 'Видео папка'
+    folder.mkdir()
+    source = folder / 'вход видео.mp4'
+    shutil.copy(sample, source)
+    target = folder / 'выход видео.mp4'
+
+    command = ffmpeg.build_command(shutil.which('ffmpeg'), str(source), str(target),
+                                   ffmpeg.FORMATS['.mp4 (H264)'][1])
+    list(ffmpeg.run(command))
+
+    assert target.stat().st_size > 1000
+
+
 def test_missing_input_raises_error(tmp_path):
     command = ffmpeg.build_command(
         shutil.which('ffmpeg'), str(tmp_path / 'nope.mp4'), str(tmp_path / 'out.mp4'), {'c:v': 'libx264'},

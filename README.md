@@ -1,20 +1,58 @@
-# simple-video-transcoding
- 
-## Guidelines
-- Python 3.11.7
-- Create a virtual environment with ```python -m venv venv```
-- Install dependencies with ```pip install -r requirements.txt```
-- Run the file `install_ffmpeg.ps1`
-- For `FFmpeg` to work correctly when running the program from the console, change the `is_debug` value in the `global_vars.py` file from `False` to `True`
+# Simple Video Transcoding
 
-## Create an executable file using `Nuitka`
-Make sure that the `is_debug` variable in the `global_vars.py` file is set to `False`. Also, you must have the following components installed in the `Visual Studio Installer`:
+Перекодирование видео в OGV (Theora), MP4 (H.264) и MP4 (H.265) в пару кликов. Обёртка над `ffmpeg` с прогресс-баром.
+
+Целевая платформа - Windows.
+
+## Что нужно
+
+- Python 3.11+ (проверено на 3.13)
+- `ffmpeg` и `ffprobe` - либо в `PATH`, либо в `resources/` рядом с программой
+
+## Запуск из исходников
+
+```powershell
+python -m venv venv
+./venv/Scripts/activate.ps1
+pip install -r requirements.txt
+python -m svt
+```
+
+Если `ffmpeg` не установлен глобально, положите его в проект:
+
+```powershell
+./install_ffmpeg.ps1
+```
+
+## Тесты
+
+```powershell
+pip install -r requirements-dev.txt
+python -m pytest
+```
+
+Интеграционные тесты сами генерируют видео через `ffmpeg` и пропускаются, если его нет.
+
+## Сборка exe
+
+Установите зависимости сборки и убедитесь, что в `resources/` лежат `ffmpeg.exe` и `ffprobe.exe`.
+
+**PyInstaller:**
+
+```powershell
+./pyinstaller_final.ps1
+```
+
+**Nuitka** (быстрее работает, дольше собирается). Нужны компоненты из `Visual Studio Installer`:
 
 ![](https://github.com/danredtmf/simple-video-transcoding/blob/main/readme-images/vsi-req.jpg)
 
-The top part of the checkboxes was checked automatically after installing the `Desktop Development with C++` component.
+Верхняя часть галочек ставится автоматически вместе с `Desktop Development with C++`. Затем поправьте `--company-name` в `nuitka_final.ps1` и запустите:
 
-If you are ready, you can run the `nuitka_final.ps1` file, having previously changed the `--company-name` field inside.
+```powershell
+./nuitka_final.ps1
+```
 
-## Create an executable file using `pyinstaller`.
-Make sure that the `is_debug` variable in the `global_vars.py` file is set to `False`. In this case, it is enough to run the `pyinstaller_final.ps1` file.
+## Зависимости
+
+Единственная runtime-зависимость - `PySimpleGUI` 6.x (LGPLv3). `ffmpeg` вызывается через `subprocess`, поэтому `python-ffmpeg`, `pymediainfo`, `psutil` и `pywin32` больше не нужны.

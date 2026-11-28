@@ -1,8 +1,7 @@
 hint-code.txt
 pyinstaller-help.txt
 nuitka-help.txt
-SVT/
-SVT/Simple Video Transcoding.exe
+dist-nuitka/
 nuitka-crash-report.xml
 resources/
 .vscode/
@@ -155,3 +154,6 @@ cython_debug/
 
 # PyCharm
 .idea/
+
+# PyInstaller
+*.spec
